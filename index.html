@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Studio | Digital Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --accent: #10b981; --dark: #050505; }
+        body { background-color: var(--dark); color: #e5e7eb; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        .mesh-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #064e3b 0%, #050505 100%);
+            opacity: 0.4; filter: blur(100px);
+        }
+
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .text-gradient { background: linear-gradient(90deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .nav-link { position: relative; transition: 0.3s; }
+        .nav-link:hover { color: var(--accent); }
+        
+        input[type=range] { -webkit-appearance: none; background: #1f2937; height: 6px; border-radius: 5px; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 18px; width: 18px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 0 10px var(--accent); }
+
+        .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter flex items-center gap-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg"></div> NEXUS<span class="text-emerald-500">.</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 font-medium text-sm uppercase tracking-widest">
+                <a href="#about" class="nav-link" data-key="nav-about">О нас</a>
+                <a href="#services" class="nav-link" data-key="nav-services">Услуги</a>
+                <a href="#calc" class="nav-link" data-key="nav-calc">Калькулятор</a>
+                <a href="#contact" class="nav-link text-emerald-500" data-key="nav-contact">Связаться</a>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="setLang('en')" class="lang-btn px-2 py-1 text-xs border border-white/20 rounded" id="en">EN</button>
+                <button onclick="setLang('pl')" class="lang-btn px-2 py-1 text-xs border border-white/20 rounded" id="pl">PL</button>
+                <button onclick="setLang('ru')" class="lang-btn px-2 py-1 text-xs border border-white/20 rounded active" id="ru">RU</button>
+                <button onclick="setLang('uk')" class="lang-btn px-2 py-1 text-xs border border-white/20 rounded" id="uk">UA</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="px-4 py-2 rounded-full border border-emerald-500/30 bg-emerald-500/5 text-emerald-400 text-xs font-bold uppercase tracking-widest" data-key="hero-badge">Будущее уже здесь</span>
+            <h1 class="text-5xl md:text-8xl font-black mt-8 leading-tight" data-key="hero-title">Цифровой опыт <br><span class="text-gradient">без границ</span></h1>
+            <p class="mt-8 text-gray-400 text-lg md:text-xl max-w-2xl mx-auto" data-key="hero-desc">Разрабатываем высокопроизводительные сайты и интерфейсы для бизнеса, который ценит качество и скорость.</p>
+            <div class="mt-12 flex flex-col md:flex-row justify-center gap-6">
+                <a href="#calc" class="px-10 py-4 bg-emerald-500 text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition" data-key="btn-start">Начать проект</a>
+                <a href="#services" class="px-10 py-4 glass rounded-xl font-bold hover:bg-white/10 transition" data-key="btn-more">Наши услуги</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="calc" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-[2rem]">
+            <h2 class="text-3xl font-bold mb-10 text-center" data-key="calc-title">Умный расчет стоимости</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-4 uppercase tracking-wider" data-key="calc-type">Тип продукта</label>
+                        <select id="proj-type" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-emerald-500">
+                            <option value="1000">Landing Page</option>
+                            <option value="2500">E-Commerce</option>
+                            <option value="5000">Custom SaaS / ERP</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-4 uppercase tracking-wider" data-key="calc-complexity">Сложность дизайна</label>
+                        <input type="range" id="complexity" min="1" max="3" value="1" class="w-full">
+                        <div class="flex justify-between text-xs mt-2 text-gray-500">
+                            <span data-key="c-1">Minimal</span>
+                            <span data-key="c-2">Advanced</span>
+                            <span data-key="c-3">Ultra UX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-black/40 p-8 rounded-2xl border border-emerald-500/20 flex flex-col justify-center items-center text-center">
+                    <span class="text-gray-400 text-sm mb-2" data-key="calc-est">Ориентировочно:</span>
+                    <div class="text-6xl font-black text-emerald-500">$<span id="price">1000</span></div>
+                    <p class="mt-4 text-xs text-gray-500" data-key="calc-note">*Финальная цена зависит от технического задания</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-3xl hover:border-emerald-500/50 transition group">
+                <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-500 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-4" data-key="s1-t">Разработка</h3>
+                <p class="text-gray-400 text-sm leading-relaxed" data-key="s1-d">Чистый код на React/Next.js. Высокая скорость загрузки и SEO-оптимизация «из коробки».</p>
+            </div>
+            <div class="glass p-8 rounded-3xl hover:border-emerald-500/50 transition group">
+                <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-500 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-4" data-key="s2-t">Дизайн</h3>
+                <p class="text-gray-400 text-sm leading-relaxed" data-key="s2-d">Создаем интерфейсы, которые влюбляют пользователей и повышают конверсию вашего бизнеса.</p>
+            </div>
+            <div class="glass p-8 rounded-3xl hover:border-emerald-500/50 transition group">
+                <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-500 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-4" data-key="s3-t">Маркетинг</h3>
+                <p class="text-gray-400 text-sm leading-relaxed" data-key="s3-d">Автоматизация воронок продаж и интеграция с CRM системами для контроля трафика.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/10 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Nexus Studio. Created for Portfolio.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            ru: {
+                "nav-about": "О нас", "nav-services": "Услуги", "nav-calc": "Калькулятор", "nav-contact": "Связаться",
+                "hero-badge": "Будущее уже здесь", "hero-title": "Цифровой опыт без границ",
+                "hero-desc": "Разрабатываем высокопроизводительные сайты и интерфейсы для бизнеса, который ценит качество и скорость.",
+                "btn-start": "Начать проект", "btn-more": "Наши услуги",
+                "calc-title": "Умный расчет стоимости", "calc-type": "Тип продукта", "calc-complexity": "Сложность дизайна",
+                "calc-est": "Ориентировочно:", "calc-note": "*Финальная цена зависит от технического задания",
+                "c-1": "Минимум", "c-2": "Средне", "c-3": "Ультра",
+                "s1-t": "Разработка", "s1-d": "Чистый код на React/Next.js. Высокая скорость загрузки и SEO.",
+                "s2-t": "Дизайн", "s2-d": "Интерфейсы, которые влюбляют пользователей и повышают конверсию.",
+                "s3-t": "Маркетинг", "s3-d": "Автоматизация воронок и интеграция с CRM системами."
+            },
+            en: {
+                "nav-about": "About", "nav-services": "Services", "nav-calc": "Calculator", "nav-contact": "Contact",
+                "hero-badge": "The future is here", "hero-title": "Digital Experience Beyond Limits",
+                "hero-desc": "We develop high-performance websites and interfaces for businesses that value quality and speed.",
+                "btn-start": "Start Project", "btn-more": "Our Services",
+                "calc-title": "Smart Cost Estimation", "calc-type": "Product Type", "calc-complexity": "Design Complexity",
+                "calc-est": "Estimated cost:", "calc-note": "*Final price depends on the technical specification",
+                "c-1": "Minimal", "c-2": "Advanced", "c-3": "Ultra UX",
+                "s1-t": "Development", "s1-d": "Clean code on React/Next.js. High speed and SEO optimization.",
+                "s2-t": "UI/UX Design", "s2-d": "Interfaces that make users fall in love and increase conversion.",
+                "s3-t": "Marketing", "s3-d": "Sales funnel automation and CRM system integrations."
+            },
+            pl: {
+                "nav-about": "O nas", "nav-services": "Usługi", "nav-calc": "Kalkulator", "nav-contact": "Kontakt",
+                "hero-badge": "Przyszłość jest tutaj", "hero-title": "Cyfrowe Doświadczenie Bez Granic",
+                "hero-desc": "Tworzymy wydajne strony internetowe i interfejsy dla firm, które cenią jakość i szybkość.",
+                "btn-start": "Rozpocznij projekt", "btn-more": "Nasze usługi",
+                "calc-title": "Inteligentna Wycena", "calc-type": "Typ produktu", "calc-complexity": "Złożoność projektu",
+                "calc-est": "Szacowany koszt:", "calc-note": "*Ostateczna cena zależy od specyfikacji technicznej",
+                "c-1": "Minimum", "c-2": "Zaawansowany", "c-3": "Ultra UX",
+                "s1-t": "Programowanie", "s1-d": "Czysty kod w React/Next.js. Wysoka szybkość i optymalizacja SEO.",
+                "s2-t": "Design UI/UX", "s2-d": "Interfejsy, które zachwycają użytkowników i zwiększają konwersję.",
+                "s3-t": "Marketing", "s3-d": "Automatyzacja lejka sprzedaży i integracja z systemami CRM."
+            },
+            uk: {
+                "nav-about": "Про нас", "nav-services": "Послуги", "nav-calc": "Калькулятор", "nav-contact": "Зв'язатися",
+                "hero-badge": "Майбутнє вже тут", "hero-title": "Цифровий досвід без меж",
+                "hero-desc": "Розробляємо високопродуктивні сайти та інтерфейси для бізнесу, який цінує якість та швидкість.",
+                "btn-start": "Почати проект", "btn-more": "Наші послуги",
+                "calc-title": "Розумний розрахунок вартості", "calc-type": "Тип продукту", "calc-complexity": "Складність дизайну",
+                "calc-est": "Орієнтовно:", "calc-note": "*Фінальна ціна залежить від технічного завдання",
+                "c-1": "Мінімум", "c-2": "Середньо", "c-3": "Ультра",
+                "s1-t": "Розробка", "s1-d": "Чистий код на React/Next.js. Висока швидкість завантаження та SEO.",
+                "s2-t": "Дизайн", "s2-d": "Інтерфейси, які закохують користувачів та підвищують конверсію.",
+                "s3-t": "Маркетинг", "s3-d": "Автоматизація воронки продажів та інтеграція з CRM."
+            }
+        };
+
+        function setLang(lang) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                el.innerText = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(lang).classList.add('active');
+        }
+
+        // Calculator Logic
+        const typeSelect = document.getElementById('proj-type');
+        const compSlider = document.getElementById('complexity');
+        const priceDisplay = document.getElementById('price');
+
+        function updatePrice() {
+            let base = parseInt(typeSelect.value);
+            let multiplier = parseFloat(compSlider.value);
+            let total = base * (1 + (multiplier - 1) * 0.5);
+            priceDisplay.innerText = total.toLocaleString();
+        }
+
+        typeSelect.addEventListener('change', updatePrice);
+        compSlider.addEventListener('input', updatePrice);
+    </script>
+</body>
+</html>
